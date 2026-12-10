@@ -323,7 +323,9 @@ export default function DashboardPage() {
                   : formatRupiah(totalKeuanganTerkirim.driverExpense)}
               </p>
               <p className="mt-3 text-xs text-slate-500">
-                Dikurangi per SO
+                {totalKeuanganTerkirim.missingDriverExpenseCount > 0
+                  ? "Total dari data yang sudah diinput"
+                  : "Dikurangi per SO"}
               </p>
             </Link>
 
@@ -458,7 +460,7 @@ export default function DashboardPage() {
           {totalKeuanganTerkirim.missingOwnershipCount > 0 && ` ${totalKeuanganTerkirim.missingOwnershipCount} SO belum punya status Pribadi/Vendor yang valid`}
           {totalKeuanganTerkirim.mixedOwnershipCount > 0 && `, termasuk ${totalKeuanganTerkirim.mixedOwnershipCount} SO dengan DOC campuran`}
           {totalKeuanganTerkirim.missingDriverExpenseCount > 0 && `; ${totalKeuanganTerkirim.missingDriverExpenseCount} SO belum memiliki data uang jalan`}
-          .
+          . Total uang jalan yang tampil hanya menjumlahkan data yang sudah diinput.
         </p>
       )}
 

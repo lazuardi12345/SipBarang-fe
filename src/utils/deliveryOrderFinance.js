@@ -133,10 +133,6 @@ export function getDirectorCashTotals(orders, otherExpenses) {
     totals.companyRevenue = null;
     totals.vendorPayment = null;
   }
-  if (totals.missingDriverExpenseCount > 0) {
-    totals.driverExpense = null;
-  }
-
   if (
     totals.otherExpenses != null &&
     totals.missingOwnershipCount === 0 &&

@@ -362,6 +362,7 @@ export default function MonthlyFinancialChart({
           {totals.missingOwnershipCount > 0 && ` ${totals.missingOwnershipCount} SO belum punya status Pribadi/Vendor yang valid`}
           {totals.mixedOwnershipCount > 0 && `, termasuk ${totals.mixedOwnershipCount} SO dengan DOC campuran`}
           {totals.missingDriverExpenseCount > 0 && `; ${totals.missingDriverExpenseCount} SO belum memiliki data uang jalan`}.
+          {" "}Total uang jalan hanya menjumlahkan data yang sudah diinput.
         </p>
       )}
 
@@ -611,9 +612,10 @@ export default function MonthlyFinancialChart({
                       : formatRupiah(totals.vendorPayment)}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-blue-700">
-                    {totals.missingDriverExpenseCount > 0
-                      ? "Data belum lengkap"
-                      : formatRupiah(totals.driverExpense)}
+                    {formatRupiah(totals.driverExpense)}
+                    {totals.missingDriverExpenseCount > 0 && (
+                      <span className="ml-1 text-[10px] font-medium text-slate-500">(parsial)</span>
+                    )}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-slate-900">
                     {totals.cashBalance == null
