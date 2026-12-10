@@ -283,7 +283,9 @@ export default function DashboardPage() {
                   : formatRupiah(totalKeuanganTerkirim.companyRevenue)}
               </p>
               <p className="mt-3 text-xs text-slate-500">
-                Pribadi 98% · Vendor 8%
+                {totalKeuanganTerkirim.missingOwnershipCount > 0
+                  ? "Subtotal dari SO dengan kepemilikan valid"
+                  : "Pribadi 98% · Vendor 8%"}
               </p>
             </Link>
 
@@ -303,7 +305,9 @@ export default function DashboardPage() {
                   : formatRupiah(totalKeuanganTerkirim.vendorPayment)}
               </p>
               <p className="mt-3 text-xs text-slate-500">
-                90% dari bruto SO Vendor
+                {totalKeuanganTerkirim.missingOwnershipCount > 0
+                  ? "Subtotal dari SO dengan kepemilikan valid"
+                  : "90% dari bruto SO Vendor"}
               </p>
             </Link>
 
@@ -460,7 +464,7 @@ export default function DashboardPage() {
           {totalKeuanganTerkirim.missingOwnershipCount > 0 && ` ${totalKeuanganTerkirim.missingOwnershipCount} SO belum punya status Pribadi/Vendor yang valid`}
           {totalKeuanganTerkirim.mixedOwnershipCount > 0 && `, termasuk ${totalKeuanganTerkirim.mixedOwnershipCount} SO dengan DOC campuran`}
           {totalKeuanganTerkirim.missingDriverExpenseCount > 0 && `; ${totalKeuanganTerkirim.missingDriverExpenseCount} SO belum memiliki data uang jalan`}
-          . Total uang jalan yang tampil hanya menjumlahkan data yang sudah diinput.
+          . Total kas perusahaan/vendor dan uang jalan hanya menjumlahkan data yang valid atau sudah diinput.
         </p>
       )}
 

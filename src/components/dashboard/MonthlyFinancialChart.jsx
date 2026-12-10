@@ -226,9 +226,9 @@ export default function MonthlyFinancialChart({
   const summaryCards = [
     { label: "Bruto", amount: totals.gross, Icon: CalendarDays, style: "border-slate-200 bg-slate-50 text-slate-700" },
     { label: "PPh Invoice (2%)", amount: totals.pph2, Icon: TrendingDown, style: "border-orange-100 bg-orange-50 text-orange-700" },
-    { label: "Kas Perusahaan dari Tarif", amount: totals.companyRevenue, Icon: TrendingUp, style: "border-emerald-100 bg-emerald-50 text-emerald-700" },
-    { label: "Pembayaran Vendor", amount: totals.vendorPayment, Icon: TrendingDown, style: "border-violet-100 bg-violet-50 text-violet-700" },
-    { label: "Uang Jalan", amount: totals.driverExpense, Icon: TrendingDown, style: "border-blue-100 bg-blue-50 text-blue-700" },
+    { label: "Kas Perusahaan dari Tarif", amount: totals.companyRevenue, Icon: TrendingUp, style: "border-emerald-100 bg-emerald-50 text-emerald-700", partial: totals.missingOwnershipCount > 0 },
+    { label: "Pembayaran Vendor", amount: totals.vendorPayment, Icon: TrendingDown, style: "border-violet-100 bg-violet-50 text-violet-700", partial: totals.missingOwnershipCount > 0 },
+    { label: "Uang Jalan", amount: totals.driverExpense, Icon: TrendingDown, style: "border-blue-100 bg-blue-50 text-blue-700", partial: totals.missingDriverExpenseCount > 0 },
     { label: "Pengeluaran Lain", amount: totals.otherExpenses, Icon: TrendingDown, style: "border-rose-100 bg-rose-50 text-rose-700" },
   ];
 
@@ -334,7 +334,7 @@ export default function MonthlyFinancialChart({
       ) : (
       <>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {summaryCards.map(({ label, amount, Icon, style }) => (
+        {summaryCards.map(({ label, amount, Icon, style, partial }) => (
           <div key={label} className={`rounded-xl border p-4 ${style}`}>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide">
               <Icon size={16} />
@@ -343,6 +343,9 @@ export default function MonthlyFinancialChart({
             <p className="mt-2 text-xl font-black text-slate-900">
               {amount == null ? "Belum lengkap" : formatRupiah(amount)}
             </p>
+            {partial && (
+              <p className="mt-1 text-[11px] text-slate-600">Subtotal dari data yang valid</p>
+            )}
           </div>
         ))}
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
@@ -362,7 +365,7 @@ export default function MonthlyFinancialChart({
           {totals.missingOwnershipCount > 0 && ` ${totals.missingOwnershipCount} SO belum punya status Pribadi/Vendor yang valid`}
           {totals.mixedOwnershipCount > 0 && `, termasuk ${totals.mixedOwnershipCount} SO dengan DOC campuran`}
           {totals.missingDriverExpenseCount > 0 && `; ${totals.missingDriverExpenseCount} SO belum memiliki data uang jalan`}.
-          {" "}Total uang jalan hanya menjumlahkan data yang sudah diinput.
+          {" "}Kas perusahaan/vendor dan uang jalan hanya menjumlahkan data yang valid atau sudah diinput.
         </p>
       )}
 
@@ -602,14 +605,16 @@ export default function MonthlyFinancialChart({
                     {formatRupiah(totals.pph2)}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-emerald-700">
-                    {totals.companyRevenue == null
-                      ? "Data belum lengkap"
-                      : formatRupiah(totals.companyRevenue)}
+                    {formatRupiah(totals.companyRevenue)}
+                    {totals.missingOwnershipCount > 0 && (
+                      <span className="ml-1 text-[10px] font-medium text-slate-500">(parsial)</span>
+                    )}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-violet-700">
-                    {totals.vendorPayment == null
-                      ? "Data belum lengkap"
-                      : formatRupiah(totals.vendorPayment)}
+                    {formatRupiah(totals.vendorPayment)}
+                    {totals.missingOwnershipCount > 0 && (
+                      <span className="ml-1 text-[10px] font-medium text-slate-500">(parsial)</span>
+                    )}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-blue-700">
                     {formatRupiah(totals.driverExpense)}

@@ -135,10 +135,6 @@ export function getDirectorCashTotals(orders, otherExpenses) {
     }
   });
 
-  if (totals.missingOwnershipCount > 0) {
-    totals.companyRevenue = null;
-    totals.vendorPayment = null;
-  }
   if (
     totals.otherExpenses != null &&
     totals.missingOwnershipCount === 0 &&

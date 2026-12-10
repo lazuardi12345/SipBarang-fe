@@ -63,9 +63,37 @@ test("mixed ownership or missing SO costs makes the cash balance incomplete", ()
 
   assert.equal(totals.mixedOwnershipCount, 1);
   assert.equal(totals.missingDriverExpenseCount, 1);
-  assert.equal(totals.companyRevenue, null);
-  assert.equal(totals.vendorPayment, null);
+  assert.equal(totals.companyRevenue, 0);
+  assert.equal(totals.vendorPayment, 0);
   assert.equal(totals.driverExpense, 0);
+  assert.equal(totals.cashBalance, null);
+});
+
+test("company and vendor totals include known ownerships when another SO is missing it", () => {
+  const totals = getDirectorCashTotals(
+    [
+      {
+        biayaEkspedisi: 1_000_000,
+        uangJalanSupir: 50_000,
+        shipments: [{ jenisKendaraan: "PRIBADI" }],
+      },
+      {
+        biayaEkspedisi: 1_000_000,
+        uangJalanSupir: 50_000,
+        shipments: [{ jenisKendaraan: "VENDOR" }],
+      },
+      {
+        biayaEkspedisi: 1_000_000,
+        uangJalanSupir: 50_000,
+        shipments: [{ jenisKendaraan: "" }],
+      },
+    ],
+    []
+  );
+
+  assert.equal(totals.companyRevenue, 1_060_000);
+  assert.equal(totals.vendorPayment, 900_000);
+  assert.equal(totals.missingOwnershipCount, 1);
   assert.equal(totals.cashBalance, null);
 });
 
