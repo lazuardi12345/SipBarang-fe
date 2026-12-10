@@ -42,12 +42,18 @@ export function getVehicleOwnershipLabel(value) {
 
 export function getDeliveryOrderOwnership(order) {
   const shipments = Array.isArray(order.shipments) ? order.shipments : [];
-  if (shipments.length === 0) return normalizeVehicleOwnership(order.jenisKendaraan);
+  const orderOwnership = normalizeVehicleOwnership(order.jenisKendaraan);
+  if (shipments.length === 0) return orderOwnership;
 
   const ownerships = shipments.map((shipment) =>
     normalizeVehicleOwnership(shipment.jenisKendaraan)
   );
-  if (ownerships.some((ownership) => ownership == null)) return null;
+  if (ownerships.some((ownership) => ownership == null)) {
+    if (orderOwnership && ownerships.every((ownership) => ownership == null || ownership === orderOwnership)) {
+      return orderOwnership;
+    }
+    return null;
+  }
 
   const uniqueOwnerships = new Set(ownerships);
   return uniqueOwnerships.size === 1 ? ownerships[0] : "MIXED";

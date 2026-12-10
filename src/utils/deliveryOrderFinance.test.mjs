@@ -32,6 +32,22 @@ test("legacy SEWA is treated as Vendor with an 8/90 percent split", () => {
   assert.equal(amounts.cashBeforeOtherExpenses, 30_000);
 });
 
+test("SO ownership fills missing shipment ownership when its saved type is consistent", () => {
+  const amounts = getDeliveryOrderFinancials({
+    jenisKendaraan: "PRIBADI",
+    biayaEkspedisi: 1_000_000,
+    uangJalanSupir: 50_000,
+    shipments: [
+      { jenisKendaraan: "PRIBADI" },
+      { jenisKendaraan: "" },
+    ],
+  });
+
+  assert.equal(amounts.ownership, "PRIBADI");
+  assert.equal(amounts.companyRevenue, 980_000);
+  assert.equal(amounts.vendorPayment, 0);
+});
+
 test("mixed ownership or missing SO costs makes the cash balance incomplete", () => {
   const totals = getDirectorCashTotals(
     [{
